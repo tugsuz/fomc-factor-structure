@@ -2,6 +2,10 @@
 
 When the Federal Reserve releases a policy statement, one piece of news reaches every investor at the same minute. This project asks what that does to the way asset prices move together. A statement can add a new common factor, one that is not there on other days. It can leave the factors as they are and only make them move more. Or it can change how assets load on the same factors. The answer says whether monetary news is a separate source of common risk, or whether it works through exposures that are always there.
 
+**Project page with moving figures: <https://tugsuz.github.io/fomc-factor-structure/>**
+
+![In the 30 minutes around a statement a common factor appears in stock returns and then fades](figures/moving/window_factor.gif)
+
 The work has two stages in this one repository.
 
 | Stage | What | Status |
@@ -51,6 +55,10 @@ Four results are not firm, and the paper says so.
 3. That gap of one is significant under one rule out of four.
 4. The third shared factor rests on three series of similar maturity and disappears when the surprise in the current policy rate is taken out.
 
+![One day moves the estimated number of factors from one to four](figures/moving/one_day.gif)
+
+*The weight of 27 January 2021 is turned up from 0 to 2. At weight 1 the panel is the data, and the eigenvalue ratio estimate is four.*
+
 ![Eigenvalues of the daily portfolios on FOMC days](figures/fig1_eigenvalues.png)
 
 *Figure 1. Eigenvalues of the daily portfolios on the 260 FOMC days, with and without 27 January 2021. The band is the 5th to 95th percentile over 2,000 random sets of 260 days without news.*
@@ -87,6 +95,7 @@ Each tool file says which page of the source article each step comes from.
 | Rates, two markets, permutation tests | `review_checks.py`, `next_step_checks.py` |
 | Figure 1 | `make_paper_figures_v2.py` |
 | Figure 2 | `make_paper_figures_v5.py` |
+| Moving figures, README and project page | `rolling_window_eigenvalues.py`, `daily_animation_data.py`, then `make_moving_figures.py` |
 
 File names carry the draft they were written for (`v2`, `v4`, `v7`). They are kept as they were run, so the record matches the paper. The numbers behind the two figures and the canonical correlations are in `figures/*.csv`.
 
