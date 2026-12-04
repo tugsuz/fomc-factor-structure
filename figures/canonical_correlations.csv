@@ -1,0 +1,13 @@
+version,j,statements,minutes,P_gap
+scaled,1,0.919,0.853,0.003
+scaled,2,0.67,0.394,0.001
+scaled,3,0.376,0.197,0.002
+scaled,4,0.155,0.156,0.451
+scaled,5,0.089,0.126,0.728
+scaled,6,0.034,0.002,0.101
+not scaled,1,0.962,0.956,0.255
+not scaled,2,0.777,0.585,0.01
+not scaled,3,0.547,0.3,0.006
+not scaled,4,0.185,0.218,
+not scaled,5,0.116,0.166,
+not scaled,6,0.057,0.029,
