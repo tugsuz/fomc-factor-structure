@@ -11,6 +11,8 @@ The work has two stages in this one repository.
 
 ## Stage 1: the term paper
 
+Paper: [`paper/Tugsuz_FOMC_factor_structure_term_paper.pdf`](paper/Tugsuz_FOMC_factor_structure_term_paper.pdf) (24 pages). Slides: [`paper/Tugsuz_FOMC_factor_structure_slides.pdf`](paper/Tugsuz_FOMC_factor_structure_slides.pdf).
+
 The main tool is a count: the number of common factors on statement days against other days. Each panel gets the estimator whose theory fits its shape. Counting factors is hard when a panel is small, so each estimator is first checked on artificial data at the sample sizes used here.
 
 ### Three cases
