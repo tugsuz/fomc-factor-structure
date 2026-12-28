@@ -88,9 +88,9 @@ const tnum=s=>{const t=new Date(s);return t.getFullYear()+(t.getMonth()+t.getDat
 html=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Do FOMC statements change the factor structure of returns?</title>
-<meta name="description" content="Factor counts for stock returns and interest rates around Federal Reserve statements. Term paper finished, M.S. thesis in progress.">
+<meta name="description" content="Factor counts for stock returns and interest rates around Federal Reserve statements. Term paper, November 2026.">
 <link rel="stylesheet" href="style.css"></head><body><main>
-<p class="by">Mehmet Tugsuz · Arizona State University · term paper, November 2026 · M.S. thesis in progress</p>
+<p class="by">Mehmet Tugsuz · Arizona State University · term paper, November 2026</p>
 <h1>Do FOMC statements change the factor structure of returns?</h1>
 <p class="lede">When the Federal Reserve releases a policy statement, one piece of news reaches every investor at the same minute. Does it add a new common factor to asset returns, or does it only move the factors that are always there?</p>
 <div class="links"><a href="{GH}/blob/main/paper/Tugsuz_FOMC_factor_structure_term_paper.pdf">Paper (PDF, 24 pages)</a><a href="{GH}/blob/main/paper/Tugsuz_FOMC_factor_structure_slides.pdf">Slides</a><a href="{GH}">Code</a></div>
@@ -153,7 +153,7 @@ html=f'''<!DOCTYPE html>
 <tr><td>30-minute window</td><td>171 stocks, 31 ETFs</td><td>167 statement days, 316 control days, 2005 to 2025</td><td>TAQ</td></tr>
 <tr><td>Interest rates</td><td>12</td><td>243 statements, 199 releases of minutes</td><td>U.S. Monetary Policy Event-Study Database</td></tr></table>
 <p>The <a href="{GH}">repository</a> has the estimators, the scripts behind each table and figure of the paper, and the scripts that make the moving figures on this page. Licensed data are not in it. The numbers behind the three moving figures are in <a href="{GH}/tree/main/figures/moving"><code>figures/moving</code></a> as CSV files.</p>
-<p class="foot">Term paper for ECN 791 (Advanced Econometrics), W. P. Carey School of Business, Arizona State University. The M.S. thesis continues this work. Contact: <a href="mailto:mehmettugsuz@gmail.com">mehmettugsuz@gmail.com</a></p>
+<p class="foot">Term paper for ECN 791 (Advanced Econometrics), W. P. Carey School of Business, Arizona State University. The M.S. applied project, <a href="https://tugsuz.github.io/fomc-rate-factors/">How many factors move interest rates at FOMC announcements?</a>, continues this work. Contact: <a href="mailto:mehmettugsuz@gmail.com">mehmettugsuz@gmail.com</a></p>
 </main>
 <script type="application/json" id="data">{data}</script>
 <script src="lib.js"></script>

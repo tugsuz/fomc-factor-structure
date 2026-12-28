@@ -6,14 +6,14 @@ When the Federal Reserve releases a policy statement, one piece of news reaches 
 
 ![In the 30 minutes around a statement a common factor appears in stock returns and then fades](figures/moving/window_factor.gif)
 
-The work has two stages in this one repository.
+This is the term paper for ECN 791 (Advanced Econometrics) at Arizona State University, finished in November 2026. The tag `term-paper-2026-12` marks the state in which it was handed in.
 
-| Stage | What | Status |
-|---|---|---|
-| 1 | Term paper for ECN 791 (Advanced Econometrics), Arizona State University | Finished, November 2026. The tag `term-paper-2026-12` marks this state. |
-| 2 | M.S. thesis (ECN 593), which continues the term paper | In progress |
+Two later projects have their own repositories:
 
-## Stage 1: the term paper
+- [fomc-rate-factors](https://github.com/tugsuz/fomc-rate-factors), the M.S. applied project: how many factors move interest rates at FOMC announcements?
+- [fomc-llm-lookahead](https://github.com/tugsuz/fomc-llm-lookahead), work in progress: how much of a language model's reading of a Fed statement is hindsight?
+
+## The term paper
 
 Paper: [`paper/Tugsuz_FOMC_factor_structure_term_paper.pdf`](paper/Tugsuz_FOMC_factor_structure_term_paper.pdf) (24 pages). Slides: [`paper/Tugsuz_FOMC_factor_structure_slides.pdf`](paper/Tugsuz_FOMC_factor_structure_slides.pdf).
 
@@ -99,19 +99,9 @@ Each tool file says which page of the source article each step comes from.
 
 File names carry the draft they were written for (`v2`, `v4`, `v7`). They are kept as they were run, so the record matches the paper. The numbers behind the two figures and the canonical correlations are in `figures/*.csv`.
 
-## Stage 2: the thesis (in progress)
+## A first version of the language model part
 
-The thesis continues from the term paper. New work is added to this repository as it is finished. One part is already here.
-
-### Look-ahead bias when a language model reads old statements
-
-A language model that is tested on old Fed statements may remember what happened next. Then a backtest looks better than live use would. The extension follows the Entity Neutering method of Engelberg, Manela, Mullins and Vulicevic. A statement is masked and paraphrased until the model can no longer tell which meeting it comes from. The model then scores the raw and the neutered text, and the gap between the two results bounds the leak. Statements released after the model's knowledge cutoff are the control group.
-
-- `code/fomc_statements_pull.py` downloads the statements from the Federal Reserve site.
-- `code/neuter_fomc.py` runs the masking rounds and the scoring. It has a dry run that prints the cost before any call is made, and a spending limit.
-- `code/neuter_fomc_test.py` compares raw and neutered scores with a paired bootstrap.
-
-This part is being built. No full run is reported yet.
+`code/fomc_statements_pull.py`, `code/neuter_fomc.py` and `code/neuter_fomc_test.py` are a first version of the work on language models. The term paper does not use them. The work goes on in [fomc-llm-lookahead](https://github.com/tugsuz/fomc-llm-lookahead).
 
 ## How to run
 
@@ -124,7 +114,6 @@ python3 paper_checks.py a                # daily table, public data only
 python3 paper_checks.py aref             # the 2,000 random sets
 python3 paper_checks.py b                # the day of 27 January 2021
 python3 min_comments_checks.py           # residual check and loading vectors
-python3 neuter_fomc.py --dry-run         # cost of the language-model run, no key needed
 ```
 
 The daily portfolio results, the monthly check and the rate results use public data only. The stock and 30-minute parts need a WRDS account. Set the user name in the environment variable `WRDS_USER`. Each pull script (`crsp_pull.py`, `taq_fomc_pull.py` and others) has a `--probe` option that checks tables and columns before it pulls anything.
@@ -141,7 +130,6 @@ Public data are downloaded by the scripts and are not stored in this repository.
 - Ahn, S. C., S. Dieckmann and M. F. Perez (2018). Is there a missing factor? A canonical correlation approach to factor models. Review of Financial Economics 36(4), 321-347.
 - Ahn, S. C., Y. H. Lee and P. Schmidt (2013). Panel data models with multiple time-varying individual effects. Journal of Econometrics 174, 1-14.
 - Bai, J. (2009). Panel data models with interactive fixed effects. Econometrica 77, 1229-1279.
-- Engelberg, J., A. Manela, W. Mullins and L. Vulicevic (2026). Entity neutering. Working paper.
 - Gurkaynak, R. S., B. Sack and E. T. Swanson (2005). Do actions speak louder than words? International Journal of Central Banking 1(1), 55-93.
 - Swanson, E. T. (2021). Measuring the effects of Federal Reserve forward guidance and asset purchases on financial markets. Journal of Monetary Economics 118, 32-53.
 
